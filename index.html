@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookie Converter — Accstall</title>
+  <meta name="description" content="Convert cookies between Netscape, Playwright, AdsPower, GoLogin and more. Browser-only. Never injected.">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <main class="wrap" x-data="accstallCookieConverter()">
+    <header class="hero">
+      <p class="brand">Accstall</p>
+      <h1>Cookie Converter</h1>
+      <p>Paste a cookie dump. The format is auto-detected, canonicalized, and written to one of nine targets. This tool never writes <code>document.cookie</code>, never talks to a browser profile API, and never opens a target site with the dump.</p>
+    </header>
+
+    <section class="card privacy">
+      <h2>Privacy</h2>
+      <ul>
+        <li>Runs in the browser. Paste is not uploaded, logged, or written to storage.</li>
+        <li>Format conversion only. No inject.</li>
+        <li>AdsPower uses <code>expires</code> (0 if session). GoLogin uses <code>url</code> + <code>expirationDate</code>. Mixing those fields breaks imports.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <label for="raw">Paste cookies</label>
+      <textarea id="raw" x-model="raw" rows="8" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="# Netscape HTTP Cookie File or Playwright JSON"></textarea>
+      <p class="err" x-show="tooLarge" x-cloak>Input is too large (512 KB). Reduce the dump.</p>
+      <p class="hint">Detected: <strong x-text="detected.format || '—'"></strong>
+        <span x-show="detected.lossy"> — lossy: name and value only</span>
+      </p>
+      <label style="margin-top:0.8rem">Convert to
+        <select x-model="target">
+          <option value="playwright">Playwright</option>
+          <option value="puppeteer">Puppeteer</option>
+          <option value="netscape">Netscape cookies.txt</option>
+          <option value="selenium">Selenium</option>
+          <option value="extension">Cookie-Editor</option>
+          <option value="set-cookie">Set-Cookie</option>
+          <option value="cookie-header">Cookie header</option>
+          <option value="har">HAR cookies[]</option>
+          <option value="gologin">GoLogin</option>
+          <option value="adspower">AdsPower</option>
+        </select>
+      </label>
+      <p class="warn" x-show="lossyTarget" x-cloak>Cookie request headers drop domain, path, expiry and flags.</p>
+    </section>
+
+    <section class="card">
+      <label>Output</label>
+      <textarea class="out" readonly rows="8" x-model="output"></textarea>
+      <div class="actions" style="margin-top:0.8rem">
+        <button type="button" :disabled="!output" @click="copyOutput()">
+          <span x-show="!copied">Copy</span>
+          <span x-show="copied" x-cloak>Copied!</span>
+        </button>
+        <button type="button" :disabled="!output" @click="downloadOutput()" style="background:#2d3430">Download</button>
+      </div>
+    </section>
+
+    <section class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Domain</th>
+            <th>Expiry</th>
+            <th>HttpOnly</th>
+            <th>Secure</th>
+            <th>SameSite</th>
+          </tr>
+        </thead>
+        <tbody>
+          <template x-for="row in inspector" :key="row.name + row.domain">
+            <tr>
+              <td :class="row.critical && 'critical'" x-text="row.name"></td>
+              <td x-text="row.domain"></td>
+              <td x-text="row.expires"></td>
+              <td x-text="row.httpOnly ? 'yes' : ''"></td>
+              <td x-text="row.secure ? 'yes' : ''"></td>
+              <td x-text="row.sameSite"></td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="notes">
+      <p>Open this <code>index.html</code> locally. Downloads are plaintext. Delete them after import.</p>
+      <p><a href="https://accstall.com/en/tools/cookie-converter">Live demo on accstall.com</a></p>
+      <p>Sister tools:
+        <a href="https://github.com/Accstall/accstall-2fa-generator">2FA generator</a> ·
+        <a href="https://github.com/Accstall/accstall-account-line-parser">account line parser</a>
+      </p>
+    </section>
+  </main>
+  <script type="module" src="src/main.js"></script>
+  <script defer src="vendor/alpine.min.js"></script>
+</body>
+</html>

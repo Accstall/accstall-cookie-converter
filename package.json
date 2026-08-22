@@ -1,0 +1,10 @@
+{
+  "name": "accstall-cookie-converter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-only cookie format converter. No inject.",
+  "scripts": {
+    "test": "node test/vectors.js"
+  }
+}
