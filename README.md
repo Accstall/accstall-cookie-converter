@@ -2,9 +2,7 @@
 
 Browser-only cookie format converter. Paste a dump, auto-detect the source, inspect expiry flags, and emit one of nine targets.
 
-**GitHub Pages:** [accstall.github.io/accstall-cookie-converter](https://accstall.github.io/accstall-cookie-converter/)
-
-**Accstall.com:** [accstall.com/en/tools/cookie-converter](https://accstall.com/en/tools/cookie-converter)
+**Live demo:** [accstall.com/en/tools/cookie-converter](https://accstall.com/en/tools/cookie-converter)
 
 ## Privacy contract
 
